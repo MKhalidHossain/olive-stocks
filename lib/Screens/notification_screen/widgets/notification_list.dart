@@ -10,63 +10,63 @@ class NotificationList extends StatelessWidget {
       'message':
           'dolor sit amet, consectetur adipiscing elit. Nulla lorem ex, maximus nec malesuada vitae, vestibulum sed ipsum.',
       'time': '1hr ago',
-      'avatar': 'assets/images/avatar_notification/avatar.png',
+      'avatar': 'assets/images/avatar_notification/avatar1.png',
     },
     {
       'name': 'John Doe',
       'message':
           'sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'time': '1hr ago',
-      'avatar': 'assets/images/avatar_notification/avatar1.png',
-    },
-    {
-      'name': 'Lorem ipsum',
-      'message':
-          'dolor sit amet, consectetur adipiscing elit. Nulla lorem ex, maximus nec malesuada vitae, vestibulum sed ipsum.',
       'time': '1hr ago',
       'avatar': 'assets/images/avatar_notification/avatar2.png',
     },
     {
-      'name': 'John Doe',
+      'name': 'Lorem ipsum',
       'message':
-          'sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'dolor sit amet, consectetur adipiscing elit. Nulla lorem ex, maximus nec malesuada vitae, vestibulum sed ipsum.',
       'time': '1hr ago',
       'avatar': 'assets/images/avatar_notification/avatar3.png',
     },
     {
-      'name': 'Lorem ipsum',
+      'name': 'John Doe',
       'message':
-          'dolor sit amet, consectetur adipiscing elit. Nulla lorem ex, maximus nec malesuada vitae, vestibulum sed ipsum.',
+          'sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       'time': '1hr ago',
       'avatar': 'assets/images/avatar_notification/avatar4.png',
     },
     {
-      'name': 'John Doe',
+      'name': 'Lorem ipsum',
       'message':
-          'sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+          'dolor sit amet, consectetur adipiscing elit. Nulla lorem ex, maximus nec malesuada vitae, vestibulum sed ipsum.',
       'time': '1hr ago',
       'avatar': 'assets/images/avatar_notification/avatar5.png',
     },
     {
+      'name': 'John Doe',
+      'message':
+          'sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'time': '1hr ago',
+      'avatar': 'assets/images/avatar_notification/avatar6.png',
+    },
+    {
       'name': 'Lorem ipsum',
       'message':
           'dolor sit amet, consectetur adipiscing elit. Nulla lorem ex, maximus nec malesuada vitae, vestibulum sed ipsum.',
       'time': '1hr ago',
-      'avatar': 'assets/images/avatar_notification/avatar6.png',
+      'avatar': 'assets/images/avatar_notification/avatar7.png',
     },
     {
       'name': 'John Doe',
       'message':
           'sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       'time': '1hr ago',
-      'avatar': 'assets/images/avatar_notification/avatar7.png',
+      'avatar': 'assets/images/avatar_notification/avatar8.png',
     },
     {
       'name': 'Lorem ipsum',
       'message':
           'dolor sit amet, consectetur adipiscing elit. Nulla lorem ex, maximus nec malesuada vitae, vestibulum sed ipsum.',
       'time': '1hr ago',
-      'avatar': 'assets/images/avatar_notification/avatar8.png',
+      'avatar': 'assets/images/avatar_notification/avatar9.png',
     },
      
   ];

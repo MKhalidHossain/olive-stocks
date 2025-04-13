@@ -12,13 +12,10 @@ class NotificationTile extends StatelessWidget {
         SizedBox(height: 5),
         ListTile(
           leading: CircleAvatar(
-            //
-            //
-            // need to image set using api
-            //backgroundImage: NetworkImage(data['avatar'] ?? ''),
             backgroundImage: AssetImage(
-              'assets/images/avatar_notification/avatar.png',
+              data['avatar'] ?? 'assets/images/avatar_notification/avatar.png',
             ),
+            backgroundColor: Colors.transparent,
           ),
           title: RichText(
             text: TextSpan(
@@ -44,7 +41,8 @@ class NotificationTile extends StatelessWidget {
         ),
         Divider(
           color: Colors.black, // Customize the color of the line
-          height: 10, // Customize the total height of the divider (including padding)
+          height:
+              10, // Customize the total height of the divider (including padding)
           thickness: 0.5, // Customize the actual thickness of the line
           indent: 10, // Customize the space on the left side of the line
           endIndent: 10, // Customize the space on the right side of the line
