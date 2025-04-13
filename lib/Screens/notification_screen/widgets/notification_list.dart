@@ -68,7 +68,7 @@ class NotificationList extends StatelessWidget {
       'time': '1hr ago',
       'avatar': 'assets/images/avatar_notification/avatar8.png',
     },
-       // Add more mock notifications as needed...
+     
   ];
 
   @override

@@ -68,6 +68,8 @@ class _NotificationScreenState extends State<NotificationScreen>
                 NotificationList(),
                 NotificationList(),
                 NotificationList(),
+                NotificationList(),
+                NotificationList(),
               ],
             ),
           ),
