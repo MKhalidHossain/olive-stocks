@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rafimssarwa/Screens/explore_plan_screen/explore_plan.dart';
+import 'package:rafimssarwa/Screens/notification_screen/notification_screen.dart';
 
 
 void main() {
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: ExplorePlanScreen(),
+      home: NotificationScreen(),
     );
   }
 }
