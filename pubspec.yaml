@@ -61,6 +61,9 @@ flutter:
   assets:
     - assets/images/
     - assets/images/avatar_notification/
+    - assets/images/cards/
+    - assets/images/paymentMethod/
+ 
 
   #   - images/a_dot_ham.jpeg
 
