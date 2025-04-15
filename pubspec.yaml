@@ -63,6 +63,11 @@ flutter:
     - assets/images/avatar_notification/
     - assets/images/cards/
     - assets/images/paymentMethod/
+    - assets/images/flags/
+    - assets/images/side_menu/icons/screener/
+    - assets/images/side_menu/icons/shortcuts/
+    - assets/images/side_menu/icons/stockidea/
+    - assets/images/side_menu/promo.png
  
 
   #   - images/a_dot_ham.jpeg

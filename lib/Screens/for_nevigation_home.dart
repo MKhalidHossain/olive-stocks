@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:rafimssarwa/Screens/explore_plan_screen/explore_plan.dart';
+import 'package:rafimssarwa/Screens/news_screen/news_screen.dart';
 import 'package:rafimssarwa/Screens/notification_screen/notification_screen.dart';
 import 'package:rafimssarwa/Screens/payment_screen/Payment_page.dart';
+import 'package:rafimssarwa/Screens/side_menu_drawer/widgets/home.dart';
 import 'package:rafimssarwa/Screens/smart_devidends/smart_dividends.dart';
 import 'package:rafimssarwa/Screens/smart_investor/smart_investor.dart';
 
@@ -173,12 +175,12 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ExplorePlanScreen()),
+                  MaterialPageRoute(builder: (context) => HomePage()),
                 );
                 // handle payment
               },
               child: const Text(
-                'Explore   Screen',
+                'Side Menu',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -201,12 +203,12 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ExplorePlanScreen()),
+                  MaterialPageRoute(builder: (context) => NewsScreen()),
                 );
                 // handle payment
               },
               child: const Text(
-                'Explore   Screen',
+                'News Screen',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

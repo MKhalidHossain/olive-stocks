@@ -19,20 +19,41 @@ class PaymentMethodIcons extends StatelessWidget {
         const SizedBox(height: 24),
         const Text(
           'Total: \$359.00',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 24),
-        DropdownButtonFormField<String>(
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.flag),
+        Padding(
+          padding: const EdgeInsets.only(left: 80, right: 80,),
+          child: DropdownButtonFormField<String>(
+            decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+            ),
+            value: 'United States',
+            items: const [
+              DropdownMenuItem(value: 'United States', child: Row(
+                children: [
+                  Image(image: AssetImage('assets/images/flags/usa.png'), height: 60, width: 40,),
+                  SizedBox(width: 8),
+                  Text('United States'),
+                ],
+              )),
+              DropdownMenuItem(value: 'Canada', child: Row(
+                children: [
+                  Image(image: AssetImage('assets/images/flags/canada.png'), height: 60, width: 40,),
+                  SizedBox(width: 8),
+                  Text('Canada'),
+                ],
+              )),
+              DropdownMenuItem(value: 'Germany', child: Row(
+                children: [
+                  Image(image: AssetImage('assets/images/flags/germany.png'), height: 60, width: 40,),
+                    SizedBox(width: 8),
+                  Text('Germany'),
+                ],
+              )),
+            ],
+            onChanged: (value) {},
           ),
-          value: 'United States',
-          items: const [
-            DropdownMenuItem(value: 'United States', child: Text('United States')),
-            DropdownMenuItem(value: 'Canada', child: Text('Canada')),
-          ],
-          onChanged: (value) {},
         ),
         const SizedBox(height: 16),
         TextField(
@@ -47,11 +68,11 @@ class PaymentMethodIcons extends StatelessWidget {
           runSpacing: 16,
           alignment: WrapAlignment.center,
           children: const [
-            PaymentIcon('assets/images/paymentMethod/google_pay.png'),
-            PaymentIcon('assets/images/paymentMethod/mastercard_logo.png'),
-            PaymentIcon('assets/images/paymentMethod/paypal_logo.png'),
-            PaymentIcon('assets/images/paymentMethod/visa_logo.png'),
-            PaymentIcon('assets/images/paymentMethod/amex_logo.png'),
+            PaymentIcon('assets/images/paymentMethod/frame1.png'),
+            PaymentIcon('assets/images/paymentMethod/frame2.png'),
+            PaymentIcon('assets/images/paymentMethod/frame3.png'),
+            PaymentIcon('assets/images/paymentMethod/frame4.png'),
+            PaymentIcon('assets/images/paymentMethod/frame5.png'),
           ],
         ),
       ],
@@ -66,8 +87,8 @@ class PaymentIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 80,
-      height: 50,
+      width: 100,
+      height: 80,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey.shade300),
