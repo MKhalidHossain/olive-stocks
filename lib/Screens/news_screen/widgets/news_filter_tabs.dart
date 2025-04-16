@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:rafimssarwa/Screens/news_screen/widgets/breaking_news_card.dart';
+import 'package:rafimssarwa/Screens/news_screen/news_screen.dart';
 
 class NewsFilterTabs extends StatefulWidget {
   const NewsFilterTabs({super.key});
@@ -14,7 +16,7 @@ class _NewsFilterTabsState extends State<NewsFilterTabs> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.only(top: 18, left: 16, right: 16, bottom: 10),
       child: Column(
         children: [
           // News / Breaking News toggle
@@ -26,12 +28,16 @@ class _NewsFilterTabsState extends State<NewsFilterTabs> {
                   onPressed: () {
                     setState(() {
                       isNewsTab = true;
+                      MaterialPageRoute(
+                        builder:(context) => const NewsScreen(),
+                      );
+                      
                     });
                   },
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(50),
                     side: BorderSide(color: Colors.green),
-                    backgroundColor: Colors.white,
+                    backgroundColor: isNewsTab ? Colors.green :   Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -40,7 +46,7 @@ class _NewsFilterTabsState extends State<NewsFilterTabs> {
                     "News",
                     style: TextStyle(
                       fontSize: 20,
-                      color: Colors.black,
+                      color: isNewsTab ? Colors.white : Colors.black,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -52,11 +58,15 @@ class _NewsFilterTabsState extends State<NewsFilterTabs> {
                   onPressed: () {
                     setState(() {
                       isNewsTab = false;
+                      Navigator.push(context, MaterialPageRoute(
+                        builder: (context) => const BreakingNewsCard(),
+                      ));
+                      
                     });
                   },
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size.fromHeight(50),
-                    backgroundColor: Colors.green,
+                    backgroundColor: isNewsTab ? Colors.white :  Colors.green,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -65,7 +75,7 @@ class _NewsFilterTabsState extends State<NewsFilterTabs> {
                     "Breaking News",
                     style: TextStyle(
                       fontSize: 20,
-                        color: Colors.white, 
+                        color: isNewsTab ? Colors.black : Colors.white, 
                         fontWeight: FontWeight.w500
                       ),
                   ),
@@ -108,6 +118,9 @@ class _NewsFilterTabsState extends State<NewsFilterTabs> {
                 onTap: () {
                   setState(() {
                     selectedFilter = 'All News';
+                    MaterialPageRoute(
+                      builder: (context) => const BreakingNewsCard(),
+                    );
                   });
                 },
                 child: Container(

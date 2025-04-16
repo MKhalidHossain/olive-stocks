@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:ui';
 
 class BottomSubscribeSection extends StatelessWidget {
   const BottomSubscribeSection({super.key});

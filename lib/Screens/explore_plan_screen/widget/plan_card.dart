@@ -8,12 +8,12 @@ class PlanCard extends StatelessWidget {
   final String guarantee;
 
   const PlanCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.price,
     required this.features,
     required this.guarantee,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

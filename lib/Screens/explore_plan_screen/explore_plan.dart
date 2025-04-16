@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:rafimssarwa/Screens/explore_plan_screen/widget/plan_card.dart';
 
 class ExplorePlanScreen extends StatelessWidget {
+  const ExplorePlanScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

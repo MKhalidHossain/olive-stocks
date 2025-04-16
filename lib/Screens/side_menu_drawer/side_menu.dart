@@ -210,9 +210,9 @@ class SideMenu extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              const Divider(),
-              const SizedBox(height: 12),
+              SizedBox(height: 24),
+               Divider(),
+               SizedBox(height: 12),
               Text.rich(
                 TextSpan(
                   children: [
@@ -241,14 +241,14 @@ class SideMenu extends StatelessWidget {
                         decoration: TextDecoration.underline,
                       ),
                     ),
-                    const TextSpan(
+                    TextSpan(
                       text: '.',
                       style: TextStyle(fontSize: 12, color: Colors.black54),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
             ],
           ),
         ),

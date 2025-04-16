@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class FeatureItem extends StatelessWidget {
   final String text;
 
-  const FeatureItem({Key? key, required this.text}) : super(key: key);
+  const FeatureItem({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {

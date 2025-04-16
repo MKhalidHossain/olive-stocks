@@ -1,3 +1,4 @@
+// news_card.dart
 import 'package:flutter/material.dart';
 
 class NewsCard extends StatelessWidget {
@@ -13,64 +14,43 @@ class NewsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Apple fixes Passwords bug that exposed users to phishing attacks, Verge says......",
-              style: TextStyle(fontWeight: FontWeight.w500),
-            ),
-            SizedBox(height: 8),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.access_time, size: 16, color: Colors.green),
-                SizedBox(width: 5),
-                Text("3m ago", style: TextStyle(fontSize: 12)),
-                Spacer(),
+                // Image Placeholder (replace with actual image loading)
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  width: 100,
+                  height: 70,
                   decoration: BoxDecoration(
-                    color: Colors.red.shade100,
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(8),
+                    color: Colors.grey.shade300,
                   ),
-                  child: Text(
-                    "AMZN ▼0.12%",
-                    style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 12),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          const Icon(Icons.access_time, size: 14, color: Colors.grey),
+                          const SizedBox(width: 4),
+                          const Text("3m ago", style: TextStyle(fontSize: 12, color: Colors.grey)),
+                          const SizedBox(width: 8),
+                          const Icon(Icons.bookmark_border_outlined, color: Colors.grey),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class TipCard extends StatelessWidget {
-  const TipCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 0.5,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text("TipRanks Pro", style: TextStyle(fontWeight: FontWeight.bold)),
-                  SizedBox(height: 5),
-                  Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras odio nulla."),
-                ],
-              ),
+            const SizedBox(height: 10),
+            const Text(
+              "Apple fixes Passwords bug that exposed users to phishing attacks, Verge says......",
+              style: TextStyle(fontWeight: FontWeight.w500),
             ),
-            ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-              child: Text("Learn More"),
-            )
           ],
         ),
       ),

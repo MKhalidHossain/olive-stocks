@@ -27,6 +27,8 @@ class SmartInvestorScreen extends StatelessWidget {
     },
   ];
 
+  SmartInvestorScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
