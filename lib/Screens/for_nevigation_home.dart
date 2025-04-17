@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:rafimssarwa/Screens/Experts%20Screens/expert_wall_street_analysis/top_experts_screen.dart';
 import 'package:rafimssarwa/Screens/explore_plan_screen/explore_plan.dart';
 import 'package:rafimssarwa/Screens/news_screen/news_screen.dart';
 import 'package:rafimssarwa/Screens/notification_screen/notification_screen.dart';
@@ -209,6 +212,34 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
               },
               child: const Text(
                 'News Screen',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => TopExpertsScreen()),
+                );
+                // handle payment
+              },
+              child: const Text(
+                'Expert Wall Street Analysis',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

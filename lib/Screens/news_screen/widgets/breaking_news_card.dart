@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 class BreakingNewsCard extends StatelessWidget { // Changed class name
   const BreakingNewsCard({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Card(

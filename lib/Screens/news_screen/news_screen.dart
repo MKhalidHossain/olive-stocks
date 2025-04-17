@@ -159,8 +159,20 @@ class _NewsScreenState extends State<NewsScreen> with TickerProviderStateMixin {
                   // Breaking News Tab
                   ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    itemCount: 10,
+                    itemCount: 11,
                     itemBuilder: (context, index) {
+                      if (index == 0) {
+                        return const BreakingNewsCard();
+                      } else if (index == 6) {
+                        return Column(
+                          children: const [
+                            SizedBox(height: 12),
+                            TipCard(),
+                            SizedBox(height: 12),
+                            BreakingNewsCard(),
+                          ],
+                        );
+                      }
                       return const BreakingNewsCard();
                     },
                   ),

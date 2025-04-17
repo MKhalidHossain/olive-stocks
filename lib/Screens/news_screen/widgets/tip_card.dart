@@ -16,17 +16,23 @@ class TipCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
-                  Text("TipRanks Pro", style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text("TipRanks Pro", style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16)),
                   SizedBox(height: 5),
                   Text(
                       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras odio nulla."),
                 ],
               ),
             ),
+            SizedBox(width: 4),
             ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-              child: Text("Learn More"),
+              child: Text("Learn More",
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  )),
             )
           ],
         ),
