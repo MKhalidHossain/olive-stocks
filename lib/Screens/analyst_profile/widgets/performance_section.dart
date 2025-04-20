@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:rafimssarwa/Screens/analyst_profile/data/analyst_data.dart';
-import 'package:rafimssarwa/common_widgets/custom_circular_percent_widget.dart';
+import 'package:rafimssarwa/common_widgets/default_circular_percent_widget.dart';
 
 class PerformanceSection extends StatelessWidget {
   const PerformanceSection({super.key});
@@ -31,12 +31,12 @@ class PerformanceSection extends StatelessWidget {
                 Expanded(child: _buildStatColumn("Success Rate", data[0], subtitle: data[2])),
                 const SizedBox(width: 12),
                 Container(
-                  height: 60,
+                  height: 100,
                   width: 1,
                   color: Colors.grey.shade400,
                 ),
                 const SizedBox(width: 12),
-                Expanded(child: _buildStatColumn("Average Return", data[1])),
+                Expanded(child: _buildStatColumn("Average Return", data[1], subtitle: "Average Return per rating")),
               ],
             ),
           ),
@@ -61,14 +61,14 @@ class PerformanceSection extends StatelessWidget {
     final isSuccessRate = title == "Success Rate";
 
     return Column(
+
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(title, style: const TextStyle(fontSize: 14)),
-        const SizedBox(height: 6),
+        const SizedBox(height: 20),
         isSuccessRate
-            ? CustomCircularPercentWidget(
-                currentValue: double.tryParse(value.replaceAll('%', '')) ?? 0,
-                maxValue: 100,
+            ? CircularPercentWidget(
+                percent : double.tryParse(value.replaceAll('%', '')) ?? 0,
                 selectedSortTab: 0,
               )
             : Text(
@@ -79,8 +79,10 @@ class PerformanceSection extends StatelessWidget {
                   color: Colors.green,
                 ),
               ),
+        
+              
         if (subtitle != null) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: 20),
           Text(
             subtitle,
             style: TextStyle(fontSize: 12, color: Colors.grey.shade700),

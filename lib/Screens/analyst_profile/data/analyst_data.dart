@@ -13,6 +13,7 @@ class AnalystData {
     "68%", // Success Rate
     "+25.00%", // Average Return
     "337 out of 489 rating were successful"
+    "Average Return per rating"
   ];
 
   // Stock Rating Distribution

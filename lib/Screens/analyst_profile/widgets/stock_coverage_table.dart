@@ -50,7 +50,7 @@ class StockCoverageTable extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      flex: 3,
+                      flex: 4,
                       child: Text(
                         "Company",
                         style: TextStyle(
@@ -60,7 +60,7 @@ class StockCoverageTable extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      flex: 2,
+                      flex: 4,
                       child: Text(
                         "Position",
                         style: TextStyle(
@@ -70,7 +70,7 @@ class StockCoverageTable extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      flex: 3,
+                      flex: 4,
                       child: Text(
                         "Price Target",
                         style: TextStyle(
@@ -79,6 +79,16 @@ class StockCoverageTable extends StatelessWidget {
                         ),
                       ),
                     ),
+                    // Expanded(
+                    //   flex: 2,
+                    //   child: Text(
+                    //     " ",
+                    //     style: TextStyle(
+                    //       fontWeight: FontWeight.w600,
+                    //       fontSize: 14,
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),

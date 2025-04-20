@@ -19,14 +19,14 @@ class CustomCircularPercentWidget extends StatelessWidget {
     int percentInt = currentValue.round();
 
     return SizedBox(
-      width: 60,
-      height: 60,
+      width: 80,
+      height: 80,
       child: Stack(
         alignment: Alignment.center,
         children: [
           SizedBox(
-            height: 50,
-            width: 50,
+            height: 70,
+            width: 70,
             child: CircularProgressIndicator(
               value: progressValue,
               strokeWidth: 6,
@@ -39,7 +39,7 @@ class CustomCircularPercentWidget extends StatelessWidget {
             ),
           ),
           Text(
-            selectedSortTab == 1 ? '${percent.toStringAsFixed(1)}%' : '$percentInt',
+            selectedSortTab == 1 ? '${percent.toStringAsFixed(1)}%' : '$percentInt'+'\nRating',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: selectedSortTab == 1 ? Colors.white : Colors.green,

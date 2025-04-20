@@ -6,6 +6,22 @@ class BestRatingSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = AnalystData.bestRating;
+    final ratingType = data[1];
+
+    
+
+
+    // Determine color based on rating type
+    Color ratingColor;
+    if (ratingType.toLowerCase() == "buy") {
+      ratingColor = Colors.green;
+    } else if (ratingType.toLowerCase() == "sell") {
+      ratingColor = Colors.red;
+    } else if (ratingType.toLowerCase() == "hold") {
+      ratingColor = Colors.orange;
+    } else {
+      ratingColor = Colors.black;
+    }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
@@ -24,10 +40,14 @@ class BestRatingSection extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
             Text("Stock: ${data[0]}"),
-            Text("Rating Type: ${data[1]}"),
+            Row(
+              children: [
+              Text("Rating Type: "),Text("${data[1]},",
+                  style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
+            ]),
             Text("Dates: ${data[2]}"),
             Text("Gain: ${data[3]}",
-                style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
+                style:  TextStyle(color: ratingColor, fontWeight: FontWeight.bold)),
           ],
         ),
       ),
