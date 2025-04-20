@@ -5,6 +5,7 @@ class PaymentMethodIcons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+     Size size = MediaQuery.of(context).size;
     return Column(
       children: [
         const SizedBox(height: 12),
@@ -23,7 +24,7 @@ class PaymentMethodIcons extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Padding(
-          padding: const EdgeInsets.only(left: 80, right: 80,),
+          padding:  EdgeInsets.symmetric(horizontal: size.width * 0.22),
           child: DropdownButtonFormField<String>(
             decoration: const InputDecoration(
               border: OutlineInputBorder(),

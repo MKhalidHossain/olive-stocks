@@ -6,12 +6,12 @@ class AdditionalInfoSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = AnalystData.additionalInfo;
-    Size size = MediaQuery.of(context).size;
+    //Size size = MediaQuery.of(context).size;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
       child: Container(
-        height: size.height * .11,
+      //  height: size.height * .11,
         width: double.infinity,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(

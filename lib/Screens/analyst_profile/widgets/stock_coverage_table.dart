@@ -7,9 +7,9 @@ class StockCoverageTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
+    //Size size = MediaQuery.of(context).size;
     return Container(
-      height: size.height * 1,
+     // height: size.height * 1,
       width: double.infinity,
 
       child: Column(
@@ -221,10 +221,13 @@ class StockCoverageTable extends StatelessWidget {
 
                     /// Divider between rows except after last
                     if (index != stockData.length - 1)
-                      const Divider(
-                        color: Colors.grey,
-                        thickness: 1,
-                        height: 1,
+                      SizedBox(
+                        width: double.infinity,
+                        child: const Divider(
+                          color: Colors.grey,
+                          thickness: 1,
+                          height: 1,
+                        ),
                       ),
                   ],
                 );
@@ -236,3 +239,4 @@ class StockCoverageTable extends StatelessWidget {
     );
   }
 }
+ 
