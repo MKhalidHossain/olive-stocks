@@ -4,6 +4,7 @@ import 'package:rafimssarwa/Screens/for_nevigation_home.dart';
 
 void main() {
   runApp(const MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {

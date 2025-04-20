@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rafimssarwa/Screens/Experts%20Screens/expert_wall_street_analysis/widgets/circular_percent_widget.dart';
+import 'package:rafimssarwa/common_widgets/default_circular_percent_widget.dart';
+import 'package:rafimssarwa/common_widgets/cutom_profile_image.dart';
 
 class ExpertCard extends StatefulWidget {
   final int selectedSortTab;
@@ -22,37 +23,9 @@ class ExpertCard extends StatefulWidget {
         children: [
           Row(
             children: [
-              Stack(
-                alignment: Alignment.bottomRight,
-                children: [
-                  CircleAvatar(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white,
-                    radius: size.width * 0.08,
-                    backgroundImage: AssetImage('assets/images/man.jpeg'),
-                  ),
-                  Positioned(
-                    bottom: -size.width * 0.008,
-                    right: 0,
-                    child: Icon(
-                      Icons.star,
-                      color: Colors.green,
-                      size: size.width * 0.07,
-                    ),
-                  ),
-                  Positioned(
-                    bottom: size.width * 0.013,
-                    right: size.width * 0.027,
-                    child: Text(
-                      '11',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                        fontSize: size.width * 0.02,
-                      ),
-                    ),
-                  ),
-                ],
+              ProfileAvatarWithBadge(
+                imagePath: "assets/images/man.jpeg",
+                badgeNumber: 11,
               ),
               const SizedBox(width: 20),
               Column(
