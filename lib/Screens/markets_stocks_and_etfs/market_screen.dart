@@ -53,6 +53,7 @@ class _MarketScreenState extends State<MarketScreen> with TickerProviderStateMix
               child: MarketHeaderCards(), // Shared header
             ),
           ),
+          
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 16),
