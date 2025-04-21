@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:rafimssarwa/Screens/Experts%20Screens/expert_wall_street_analysis/top_experts_screen.dart';
 import 'package:rafimssarwa/Screens/analyst_profile/analyst_profile_screen.dart';
 import 'package:rafimssarwa/Screens/explore_plan_screen/explore_plan.dart';
+import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/market_screen.dart';
 import 'package:rafimssarwa/Screens/news_screen/news_screen.dart';
 import 'package:rafimssarwa/Screens/notification_screen/notification_screen.dart';
 import 'package:rafimssarwa/Screens/payment_screen/Payment_page.dart';
@@ -22,8 +23,8 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      
+      body: ListView(
         children: [
           SizedBox(
             width: double.infinity,
@@ -277,7 +278,35 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
               ),
             ),
           ),
-
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => MarketScreen()),
+                );
+                // handle payment
+              },
+              child: const Text(
+                'Market Screen',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+      
           //AnalystProfileScreen
         ],
       ),
