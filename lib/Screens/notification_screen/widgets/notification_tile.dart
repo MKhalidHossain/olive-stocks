@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class NotificationTile extends StatelessWidget {
   final Map<String, String> data;
 
-  const NotificationTile({Key? key, required this.data}) : super(key: key);
+  const NotificationTile({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {

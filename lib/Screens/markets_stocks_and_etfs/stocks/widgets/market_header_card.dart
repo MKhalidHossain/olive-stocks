@@ -1,42 +1,112 @@
 import 'package:flutter/material.dart';
 
+import '../../../../models/market_item.dart';
+
 class MarketHeaderCards extends StatelessWidget {
   const MarketHeaderCards({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final List <Map<String, dynamic>>data = [
-      {'title': 'US 500 Futures', 'price': '5,121.23', 'change': '+0.22 (+0.00%)', 'isPositive': true},
-      {'title': 'US 500 Futures', 'price': '5,121.23', 'change': '-0.22 (0.00%)', 'isPositive': false},
-      {'title': 'US 500 Futures', 'price': '5,121.23', 'change': '+0.22 (+0.00%)', 'isPositive': true},
+    Size size = MediaQuery.of(context).size;
+    final List<MarketItem> data = [
+      MarketItem(
+        title: 'US 500 Futures',
+        price: '5,121.23',
+        change: '+0.22 (+0.00%)',
+        isPositive: true,
+      ),
+      MarketItem(
+        title: 'NASDAQ 100',
+        price: '17,890.11',
+        change: '-15.67 (-0.09%)',
+        isPositive: false,
+      ),
+      MarketItem(
+        title: 'Dow Jones',
+        price: '38,150.45',
+        change: '+112.34 (+0.29%)',
+        isPositive: true,
+      ),
+      MarketItem(
+        title: 'Gold Futures',
+        price: '2,340.78',
+        change: '-5.12 (-0.22%)',
+        isPositive: false,
+      ),
+      MarketItem(
+        title: 'Bitcoin',
+        price: '64,350.99',
+        change: '+12.65 (+1.90%)',
+        isPositive: true,
+      ),
     ];
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: data.map((item) {
-        return Expanded(
-          child: Card(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            color: Colors.grey.shade100,
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                children: [
-                  Text(item['title']!, style: const TextStyle(fontSize: 12)),
-                  Text(item['price']!, style: const TextStyle(fontWeight: FontWeight.bold)),
-                  Text(
-                    item['change']!,
-                    style: TextStyle(
-                      color: item['isPositive']! ? Colors.green : Colors.red,
-                      fontSize: 12,
+    return SizedBox(
+      height: size.height * 0.1, // set height to fit the card content
+       // set height to fit the card content
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: data.length,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        itemBuilder: (context, index) {
+          final item = data[index];
+          return Container(
+            width: size.width * 0.35, // set width to fit the card content
+            margin: const EdgeInsets.only(right: 5),
+            child: Card(
+              elevation: 3,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Row(
+                  children: [
+                     Container(
+                      width: 3,
+                      height: size.height * 0.7,
+                      decoration: BoxDecoration(
+                        color: item.isPositive ? Colors.green : Colors.red,
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 10),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          item.title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
+                        ),
+                        const SizedBox(height: 0),
+                        Text(
+                          item.price,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: item.isPositive ? Colors.green : Colors.red,
+                            
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          item.change,
+                          style: TextStyle(
+                            color: item.isPositive ? Colors.green : Colors.red,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      }).toList(),
+          );
+        },
+      ),
     );
   }
 }

@@ -5,10 +5,10 @@ class ProfileAvatarWithBadge extends StatelessWidget {
   final int badgeNumber;
 
   const ProfileAvatarWithBadge({
-    Key? key,
+    super.key,
     required this.imagePath,
     required this.badgeNumber,
-  }) : super(key: key);
+  });
 
   static const double radius = 35.0;
   static const Color green = Colors.green;

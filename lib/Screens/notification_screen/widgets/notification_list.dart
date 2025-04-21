@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'notification_tile.dart';
 
 class NotificationList extends StatelessWidget {
-  const NotificationList({Key? key}) : super(key: key);
+  const NotificationList({super.key});
 
   final List<Map<String, String>> notifications = const [
     {

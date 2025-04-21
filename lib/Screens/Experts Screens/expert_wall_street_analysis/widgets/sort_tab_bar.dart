@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class SortTabBar extends StatelessWidget {
-  const SortTabBar({Key? key}) : super(key: key);
+  const SortTabBar({super.key});
 
   @override
   Widget build(BuildContext context) {

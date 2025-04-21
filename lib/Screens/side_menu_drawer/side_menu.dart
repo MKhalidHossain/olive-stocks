@@ -216,7 +216,7 @@ class SideMenu extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   children: [
-                    const TextSpan(
+                     TextSpan(
                       text:
                           'Ideas published on the Green Stocks platform are only for information purposes. Please consult with your advisor before acting on any ideas. You can reach us at ',
                       style: TextStyle(fontSize: 12, color: Colors.black54),
@@ -229,7 +229,7 @@ class SideMenu extends StatelessWidget {
                         decoration: TextDecoration.underline,
                       ),
                     ),
-                    const TextSpan(
+                    TextSpan(
                       text: ' or by phone at ',
                       style: TextStyle(fontSize: 12, color: Colors.black54),
                     ),
