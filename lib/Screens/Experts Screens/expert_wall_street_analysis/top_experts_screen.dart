@@ -1,7 +1,3 @@
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:rafimssarwa/Screens/Experts%20Screens/tabs/corporate_insider_tab.dart';
 import 'package:rafimssarwa/Screens/Experts%20Screens/tabs/expert_category_page.dart';
@@ -11,8 +7,8 @@ import 'package:rafimssarwa/Screens/Experts%20Screens/tabs/individual_investors_
 import 'package:rafimssarwa/Screens/Experts%20Screens/tabs/research_firms_tab.dart';
 import 'package:rafimssarwa/Screens/Experts%20Screens/tabs/wall_street_tab.dart';
 import 'package:rafimssarwa/common_widgets/bottom_nev_bar.dart';
+import 'package:rafimssarwa/common_widgets/custom_appbar.dart';
 import 'package:rafimssarwa/common_widgets/tab_switcher_screen.dart';
-
 
 class TopExpertsScreen extends StatefulWidget {
   const TopExpertsScreen({super.key});
@@ -33,27 +29,22 @@ class _TopExpertsScreenState extends State<TopExpertsScreen> {
     "Research Firms",
   ];
 
-
-
-
-
-
   Widget getSelectedTabView(int index) {
     switch (index) {
       case 0:
-        return  WallStreetTab(title: topTabs[index],);
+        return WallStreetTab(title: topTabs[index]);
       case 1:
-        return  HedgeFundTab(title: topTabs[index],);
+        return HedgeFundTab(title: topTabs[index]);
       case 2:
-        return  CorporateInsiderTab(title: topTabs[index],);
+        return CorporateInsiderTab(title: topTabs[index]);
       case 3:
-        return  FinancialBloggersTab(title: topTabs[index],); // Duplicate tab
+        return FinancialBloggersTab(title: topTabs[index]); // Duplicate tab
       case 4:
-        return  IndividualInvestorsTab(title: topTabs[index],); // Duplicate tab
+        return IndividualInvestorsTab(title: topTabs[index]); // Duplicate tab
       case 5:
-        return  ResearchFirmsTab(title: topTabs[index],); 
+        return ResearchFirmsTab(title: topTabs[index]);
       default:
-        return  ExpertCategoryPage(title: topTabs[index]);
+        return ExpertCategoryPage(title: topTabs[index]);
     }
   }
 
@@ -64,24 +55,7 @@ class _TopExpertsScreenState extends State<TopExpertsScreen> {
         body: Column(
           children: [
             // Header
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text("Top Experts", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-                  Row(
-                    children: [
-                      Icon(Icons.search),
-                      SizedBox(width: 15),
-                      Icon(Icons.file_copy_outlined),
-                      SizedBox(width: 15),
-                      Icon(Icons.notifications_none),
-                    ],
-                  )
-                ],
-              ),
-            ),
+            CustomAppBar(appBarTitle: "Top Experts", isDefaultIcon: true),
 
             // Top Tab Switcher
             TabSwitcherScreen(

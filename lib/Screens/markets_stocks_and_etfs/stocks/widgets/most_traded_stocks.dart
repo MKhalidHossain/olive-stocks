@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
-class MostTradedStocks extends StatelessWidget {
+class MostTradedStocks extends StatefulWidget {
   const MostTradedStocks({super.key});
 
+  @override
+  State<MostTradedStocks> createState() => _MostTradedStocksState();
+}
+
+class _MostTradedStocksState extends State<MostTradedStocks> {
   @override
   Widget build(BuildContext context) {
     // final data = List.generate(
