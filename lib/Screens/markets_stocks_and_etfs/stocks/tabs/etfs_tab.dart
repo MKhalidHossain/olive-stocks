@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/etfs/widgets/etf_analysts_top.dart';
 import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/etfs/widgets/etf_daily_ratings.dart';
 import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/etfs/widgets/etf_most_traded.dart';
-import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/etfs/widgets/etf_top_daily.dart';
 import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/etfs/widgets/etf_upcoming_events.dart';
 import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/table/most_traded.dart';
 import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/table_model/most_traded_model.dart';

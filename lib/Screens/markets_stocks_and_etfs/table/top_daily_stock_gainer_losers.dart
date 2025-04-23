@@ -1,5 +1,3 @@
-// 
-
 import 'package:flutter/material.dart';
 import 'package:rafimssarwa/Screens/markets_stocks_and_etfs/table_model/stock_etf_model.dart';
 
