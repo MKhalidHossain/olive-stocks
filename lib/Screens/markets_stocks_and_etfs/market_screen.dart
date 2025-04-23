@@ -199,6 +199,7 @@ class MarketScreen extends StatefulWidget {
 
 class _MarketScreenState extends State<MarketScreen> {
   int selectedTabIndex = 0;
+  
 
   final List<Stock> topDailyStocks = [
     Stock(company: 'AAPL', value1: '\$145.00', value2: '+3.25%', isPositive: true),
@@ -243,7 +244,7 @@ class _MarketScreenState extends State<MarketScreen> {
                 if (selectedTabIndex == 0)
                   StocksTab(topDailyStocks: topDailyStocks)
                 else
-                  const EtfsTab(
+                   EtfsTab(
                     // here show null can not be assgn to tabController parameter type 
                     tabController: null, // Pass the actual TabController if needed
                   ),

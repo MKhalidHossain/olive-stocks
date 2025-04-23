@@ -1,15 +1,15 @@
-// import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
-// class EtfTopGainersLosers extends StatelessWidget {
-//   final List <Etfs> etfs;
-//   const EtfTopGainersLosers({super.key, required this.etfs});
+class EtfTopDaily extends StatefulWidget {
+  const EtfTopDaily({super.key});
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return CustomEtfsCard(
-//       title: 'Top Gainers & Losers',
-//       etfs: etfs,
-//     );
-//   }   
+  @override
+  State<EtfTopDaily> createState() => _EtfTopDailyState();
+}
 
-//   }
+class _EtfTopDailyState extends State<EtfTopDaily> {
+  @override
+  Widget build(BuildContext context) {
+    return const Placeholder();
+  }
+}
