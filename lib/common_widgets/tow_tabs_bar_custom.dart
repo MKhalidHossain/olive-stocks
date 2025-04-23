@@ -1,36 +1,58 @@
 import 'package:flutter/material.dart';
 
 class TwoTabsBarCustom extends StatelessWidget {
-  final TabController tabController;
   final String firstTabText;
   final String secondTabText;
+  final int selectedIndex;
+  final Function(int) onTabChanged;
 
   const TwoTabsBarCustom({
     super.key,
-    required this.tabController,
     required this.firstTabText,
     required this.secondTabText,
+    required this.selectedIndex,
+    required this.onTabChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    return TabBar(
-      controller: tabController,
-      indicatorSize: TabBarIndicatorSize.tab,
-      dividerColor: Colors.transparent,
-      indicatorWeight: 3,
-      indicatorColor: Colors.green,
-      labelColor: Colors.white,
-      unselectedLabelColor: Colors.black,
-      labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-      indicator: BoxDecoration(
+    return Container(
+      height: 40,
+      decoration: BoxDecoration(
+        color: Colors.grey.shade200,
         borderRadius: BorderRadius.circular(10),
-        color: Colors.green,
       ),
-      tabs: [
-        Tab(text: firstTabText),
-        Tab(text: secondTabText),
-      ],
+      child: Row(
+        children: [
+          _buildTab(index: 0, label: firstTabText),
+          _buildTab(index: 1, label: secondTabText),
+        ],
+      ),
+    );
+  }
+
+  Expanded _buildTab({required int index, required String label}) {
+    final bool isSelected = selectedIndex == index;
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => onTabChanged(index),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: isSelected ? Colors.green : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: isSelected ? Colors.white : Colors.black,
+              fontWeight: FontWeight.bold,
+              fontSize: 14,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

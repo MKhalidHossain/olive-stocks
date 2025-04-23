@@ -5,8 +5,6 @@
 // import 'package:rafimssarwa/Screens/news_screen/widgets/news_card.dart';
 // import 'package:rafimssarwa/Screens/news_screen/widgets/tip_card.dart';
 
-
-
 // class NewsScreen extends StatefulWidget {
 //   const NewsScreen({super.key});
 
@@ -188,8 +186,6 @@
 //   }
 // }
 
-
-
 //
 //Code for reusable widget called two_tabs_bar_custom.dart
 //
@@ -211,6 +207,7 @@ class NewsScreen extends StatefulWidget {
 
 class _NewsScreenState extends State<NewsScreen> with TickerProviderStateMixin {
   late TabController _tabController;
+  int selectedTabIndex = 0; // Track the selected tab index
   String selectedFilter = 'Watchlist';
 
   @override
@@ -259,11 +256,17 @@ class _NewsScreenState extends State<NewsScreen> with TickerProviderStateMixin {
           children: [
             // Header
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 10,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: const [
-                  Text("News", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  Text(
+                    "News",
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
                   Row(
                     children: [
                       Icon(Icons.file_copy_outlined),
@@ -272,7 +275,7 @@ class _NewsScreenState extends State<NewsScreen> with TickerProviderStateMixin {
                       SizedBox(width: 15),
                       Icon(Icons.notifications_none),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -297,15 +300,32 @@ class _NewsScreenState extends State<NewsScreen> with TickerProviderStateMixin {
             // Tabs (Reusable)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: TwoTabsBarCustom(
-                tabController: _tabController,
+              child:
+              // TwoTabsBarCustom(
+              //   tabController: _tabController,
+              //   firstTabText: "News",
+              //   secondTabText: "Breaking News",
+              // ),
+              //here" selectedTabIndex" how to call
+              TwoTabsBarCustom(
                 firstTabText: "News",
                 secondTabText: "Breaking News",
+                selectedIndex: selectedTabIndex,
+                onTabChanged: (index) {
+                  setState(() {
+                    selectedTabIndex = index;
+                  });
+                },
               ),
             ),
             // Filter Buttons
             Padding(
-              padding: const EdgeInsets.only(top: 18, left: 16, right: 16, bottom: 10),
+              padding: const EdgeInsets.only(
+                top: 18,
+                left: 16,
+                right: 16,
+                bottom: 10,
+              ),
               child: Row(
                 children: [
                   _buildFilterButton('Watchlist'),
@@ -317,12 +337,14 @@ class _NewsScreenState extends State<NewsScreen> with TickerProviderStateMixin {
             // News Cards
             Expanded(
               child: TabBarView(
-                
                 controller: _tabController,
                 children: [
                   // News Tab
                   ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
                     itemCount: 11,
                     itemBuilder: (context, index) {
                       if (index == 0) {
@@ -342,7 +364,10 @@ class _NewsScreenState extends State<NewsScreen> with TickerProviderStateMixin {
                   ),
                   // Breaking News Tab
                   ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
                     itemCount: 11,
                     itemBuilder: (context, index) {
                       if (index == 0) {

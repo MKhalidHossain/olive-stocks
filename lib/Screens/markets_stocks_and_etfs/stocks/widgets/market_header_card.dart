@@ -82,13 +82,19 @@ class MarketHeaderCards extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 0),
-                        Text(
-                          item.price,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: item.isPositive ? Colors.green : Colors.red,
-                            
-                          ),
+                        Row(
+                          children: [
+                            Text(
+                              item.price,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color:  Colors.black ,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            const Icon(Icons.info_outline, size: 12),
+
+                          ],
                         ),
                         const SizedBox(height: 4),
                         Text(

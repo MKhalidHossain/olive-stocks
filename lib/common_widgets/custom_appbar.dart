@@ -18,7 +18,7 @@ class CustomAppBar extends StatelessWidget {
         ? const [
             Icon(Icons.search),
             SizedBox(width: 15),
-            Icon(Icons.file_copy_outlined),
+            Icon(Icons.message_outlined),
             SizedBox(width: 15),
             Icon(Icons.notifications_none),
           ]
