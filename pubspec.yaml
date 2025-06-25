@@ -34,6 +34,7 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  dropdown_button2: ^2.3.9
 
   
 
@@ -70,6 +71,8 @@ flutter:
     - assets/images/side_menu/icons/shortcuts/
     - assets/images/side_menu/icons/stockidea/
     - assets/images/side_menu/promo.png
+
+    - assets/new_image/
  
 
   #   - images/a_dot_ham.jpeg

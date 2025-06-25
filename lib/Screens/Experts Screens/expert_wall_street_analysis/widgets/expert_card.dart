@@ -64,7 +64,7 @@ class ExpertCard extends StatefulWidget {
                          ),
              ],
            ),
-          CircularPercentWidget(percent: 68, selectedSortTab: selectedSortTab),
+          DefaultCircularPercentWidget(percent: 68, selectedSortTab: selectedSortTab),
 
           // Container(
           //   width: 40,

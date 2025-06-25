@@ -67,7 +67,7 @@ class PerformanceSection extends StatelessWidget {
         Text(title, style: const TextStyle(fontSize: 14)),
         const SizedBox(height: 20),
         isSuccessRate
-            ? CircularPercentWidget(
+            ? DefaultCircularPercentWidget(
                 percent : double.tryParse(value.replaceAll('%', '')) ?? 0,
                 selectedSortTab: 0,
               )

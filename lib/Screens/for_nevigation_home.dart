@@ -10,6 +10,8 @@ import 'package:rafimssarwa/Screens/side_menu_drawer/widgets/home.dart';
 import 'package:rafimssarwa/Screens/smart_devidends/smart_dividends.dart';
 import 'package:rafimssarwa/Screens/smart_investor/smart_investor.dart';
 
+import 'protfolio_health_index.dart';
+
 class ForNevigationHome extends StatefulWidget {
   const ForNevigationHome({super.key});
 
@@ -39,7 +41,9 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => ExplorePlanScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => ExplorePlanScreen(),
+                    ),
                   );
                   // handle payment
                 },
@@ -67,7 +71,9 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => NotificationScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => NotificationScreen(),
+                    ),
                   );
                   // handle payment
                 },
@@ -110,8 +116,8 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
               ),
             ),
             const SizedBox(height: 8),
-            
-                      SizedBox(
+
+            SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -124,7 +130,9 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => SmartDevidendsScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => SmartDevidendsScreen(),
+                    ),
                   );
                   // handle payment
                 },
@@ -152,7 +160,9 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => SmartInvestorScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => SmartInvestorScreen(),
+                    ),
                   );
                   // handle payment
                 },
@@ -250,7 +260,7 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                 ),
               ),
             ),
-                      const SizedBox(height: 8),
+            const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -264,7 +274,9 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => AnalystProfileScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => AnalystProfileScreen(),
+                    ),
                   );
                   // handle payment
                 },
@@ -306,7 +318,37 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                 ),
               ),
             ),
-        
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ProtfolioHealthIndex(),
+                    ),
+                  );
+                  // handle payment
+                },
+                child: const Text(
+                  'Protfolio Health Index',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+
             //AnalystProfileScreen
           ],
         ),

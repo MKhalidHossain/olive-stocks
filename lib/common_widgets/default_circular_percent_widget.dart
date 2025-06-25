@@ -1,17 +1,17 @@
 // lib/widgets/circular_percent_widget.dart
 import 'package:flutter/material.dart';
 
-class CircularPercentWidget extends StatefulWidget {
-  final int selectedSortTab;
+class DefaultCircularPercentWidget extends StatefulWidget {
+   final int selectedSortTab;
   final double percent; // 0 to 100
 
-  const CircularPercentWidget({super.key, required this.percent, required this.selectedSortTab});
+  const DefaultCircularPercentWidget({super.key, required this.percent, required this.selectedSortTab});
 
   @override
-  State<CircularPercentWidget> createState() => _CircularPercentWidgetState();
+  State<DefaultCircularPercentWidget> createState() => _DefaultCircularPercentWidgetState();
 }
 
-class _CircularPercentWidgetState extends State<CircularPercentWidget> {
+class _DefaultCircularPercentWidgetState extends State<DefaultCircularPercentWidget> {
   
   
 
