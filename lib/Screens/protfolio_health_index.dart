@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:rafimssarwa/common_widgets/circular_percent_widget.dart';
 
@@ -11,12 +12,18 @@ class ProtfolioHealthIndex extends StatefulWidget {
 
 class _ProtfolioHealthIndexState extends State<ProtfolioHealthIndex> {
   int selectedValue = 0;
+  int selectedValueTocompareToMarkets = 0;
   String transactionType = 'buy';
 
   final List<Map<String, dynamic>> items = [
     {'label': 'Showing Report by me', 'value': 0},
     {'label': 'Item 2', 'value': 1},
     {'label': 'Item 3', 'value': 2},
+  ];
+  final List<Map<String, dynamic>> itemsTocompareToMarkets = [
+    {'label': 'S&P 500', 'value': 0},
+    {'label': 'Average Portfolio', 'value': 1},
+    {'label': 'Best Performing', 'value': 2},
   ];
   @override
   Widget build(BuildContext context) {
@@ -76,7 +83,7 @@ class _ProtfolioHealthIndexState extends State<ProtfolioHealthIndex> {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton2<int>(
                     isExpanded: false,
-                    value: selectedValue,
+                    value: selectedValueTocompareToMarkets,
                     items:
                         items
                             .map(
@@ -96,7 +103,7 @@ class _ProtfolioHealthIndexState extends State<ProtfolioHealthIndex> {
                     onChanged: (int? value) {
                       if (value != null) {
                         setState(() {
-                          selectedValue = value;
+                          selectedValueTocompareToMarkets = value;
                         });
                       }
                     },
@@ -268,7 +275,168 @@ class _ProtfolioHealthIndexState extends State<ProtfolioHealthIndex> {
                   color: Colors.grey.shade100,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Center(child: Text('Need Graph here')),
+                child: Center(
+                  child: Card(
+                    margin: EdgeInsets.all(12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            'Measured Performance (6M)',
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            'Compared to Markets',
+                            style: TextStyle(fontSize: 14),
+                          ),
+                          SizedBox(height: 8),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              height: 38,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.green,
+                                border: Border.all(
+                                  color: Colors.green,
+                                  width: 1.2,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: DropdownButtonHideUnderline(
+                                child: DropdownButton2<int>(
+                                  isExpanded: false,
+                                  value: selectedValue,
+                                  items:
+                                      itemsTocompareToMarkets
+                                          .map(
+                                            (
+                                              itemsTocompareToMarkets,
+                                            ) => DropdownMenuItem<int>(
+                                              value:
+                                                  itemsTocompareToMarkets['value'],
+                                              child: Text(
+                                                itemsTocompareToMarkets['label'],
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
+                                  onChanged: (int? value) {
+                                    if (value != null) {
+                                      setState(() {
+                                        selectedValue = value;
+                                      });
+                                    }
+                                  },
+                                  buttonStyleData: const ButtonStyleData(
+                                    height: 36,
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                    ),
+                                  ),
+                                  iconStyleData: const IconStyleData(
+                                    icon: Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                    ),
+                                    iconSize: 18,
+                                    iconEnabledColor: Colors.white,
+                                  ),
+                                  dropdownStyleData: DropdownStyleData(
+                                    width: 200,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Colors.green,
+                                    ),
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 12),
+                          SizedBox(
+                            height: 180,
+                            child: BarChart(
+                              BarChartData(
+                                alignment: BarChartAlignment.spaceAround,
+                                maxY: 7,
+                                minY: -5,
+                                groupsSpace: 16,
+                                barTouchData: BarTouchData(enabled: false),
+                                titlesData: FlTitlesData(
+                                  leftTitles: AxisTitles(
+                                    sideTitles: SideTitles(
+                                      showTitles: true,
+                                      reservedSize: 30,
+                                      getTitlesWidget: (value, meta) {
+                                        return Text(
+                                          '${value.toInt()}%',
+                                          style: TextStyle(fontSize: 10),
+                                        );
+                                      },
+                                      interval: 3,
+                                    ),
+                                  ),
+                                  bottomTitles: AxisTitles(
+                                    sideTitles: SideTitles(
+                                      showTitles: true,
+                                      getTitlesWidget: (value, meta) {
+                                        return Text(
+                                          'Jan 25',
+                                          style: TextStyle(fontSize: 10),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  rightTitles: AxisTitles(
+                                    sideTitles: SideTitles(showTitles: false),
+                                  ),
+                                  topTitles: AxisTitles(
+                                    sideTitles: SideTitles(showTitles: false),
+                                  ),
+                                ),
+                                gridData: FlGridData(
+                                  show: true,
+                                  drawHorizontalLine: true,
+                                  drawVerticalLine: false,
+                                ),
+                                borderData: FlBorderData(
+                                  show: true,
+                                  border: Border.all(
+                                    color: Colors.grey.shade300,
+                                  ),
+                                ),
+                                barGroups: [
+                                  makeGroupData(0, 5, -2),
+                                  makeGroupData(1, 6, -4),
+                                  makeGroupData(2, -3, 3),
+                                  makeGroupData(3, -4, 2),
+                                  makeGroupData(4, 2, 3),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 16),
               Container(
@@ -740,4 +908,24 @@ class _RiskShowLevel extends StatelessWidget {
       ],
     );
   }
+}
+
+BarChartGroupData makeGroupData(int x, double y1, double y2) {
+  return BarChartGroupData(
+    x: x,
+    barRods: [
+      BarChartRodData(
+        toY: y1,
+        color: Colors.green,
+        width: 8,
+        borderRadius: BorderRadius.zero,
+      ),
+      BarChartRodData(
+        toY: y2,
+        color: Colors.blue,
+        width: 8,
+        borderRadius: BorderRadius.zero,
+      ),
+    ],
+  );
 }
