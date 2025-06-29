@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/percent_indicator.dart';
-import 'package:rafimssarwa/common_widgets/circular_percent_widget.dart';
-import 'package:rafimssarwa/common_widgets/default_circular_percent_widget.dart';
 
 class ProtfolioHealth extends StatefulWidget {
   const ProtfolioHealth({super.key});
@@ -25,7 +23,7 @@ class _ProtfolioHealthState extends State<ProtfolioHealth> {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
+    //Size size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
         leading: const BackButton(color: Colors.black),
@@ -213,6 +211,7 @@ class _ProtfolioHealthState extends State<ProtfolioHealth> {
               ),
             ),
             const SizedBox(height: 16),
+            
           ],
         ),
       ),

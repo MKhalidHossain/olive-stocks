@@ -9,7 +9,7 @@ class ProtfolioAllocations extends StatefulWidget {
 
 class _ProtfolioAllocationsState extends State<ProtfolioAllocations>
     with SingleTickerProviderStateMixin {
-  @override
+  
   late TabController _tabController;
 
   initState() {
@@ -184,7 +184,7 @@ class _NewProtfolioWidgetState extends State<NewProtfolioWidget> {
     final double clampedPercent = widget.percent.clamp(0, 100).toDouble();
     final double progressValue = (clampedPercent / 100.0);
     final double strokeWidth = widget.size * 0.08;
-    final double fontSize = widget.size * 0.30; //0.25 defalult
+    //final double fontSize = widget.size * 0.30; //0.25 defalult
     return Column(
       children: [
         SizedBox(

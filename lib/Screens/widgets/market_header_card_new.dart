@@ -39,6 +39,24 @@ class MarketHeaderCardNew extends StatelessWidget {
         change: '+12.65 (+1.90%)',
         isPositive: true,
       ),
+      MarketItem(
+        title: 'B&Q',
+        price: '2,340.78',
+        change: '-5.12 (-0.22%)',
+        isPositive: false,
+      ),
+      MarketItem(
+        title: 'S&P',
+        price: '64,350.99',
+        change: '+12.65 (+1.90%)',
+        isPositive: true,
+      ),
+      MarketItem(
+        title: 'B&Q',
+        price: '2,340.78',
+        change: '-5.12 (-0.22%)',
+        isPositive: false,
+      ),
     ];
 
     return SizedBox(
@@ -51,7 +69,7 @@ class MarketHeaderCardNew extends StatelessWidget {
         itemBuilder: (context, index) {
           final item = data[index];
           return Container(
-            width: size.width * 0.55, // set width to fit the card content
+            width: size.width * 0.50, // set width to fit the card content
             margin: const EdgeInsets.only(right: 0),
             decoration: BoxDecoration(
               boxShadow: [
@@ -98,10 +116,11 @@ class MarketHeaderCardNew extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 13,
                                   color: Colors.black,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              const Icon(Icons.info_outline, size: 12),
+                              // const Icon(Icons.info_outline, size: 12),
                             ],
                           ),
                           const SizedBox(height: 4),
@@ -117,7 +136,7 @@ class MarketHeaderCardNew extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Container(
-                        width: size.width * 0.20,
+                        width: size.width * 0.15,
                         child: Image.asset('assets/new_image/marketGraph.png'),
                       ),
                     ],
