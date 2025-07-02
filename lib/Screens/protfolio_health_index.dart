@@ -45,34 +45,6 @@ class _ProtfolioHealthIndexState extends State<ProtfolioHealthIndex> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Align(
-              //   alignment: Alignment.topLeft,
-              //   child: Container(
-              //     // width: double.infinity,
-              //     decoration: BoxDecoration(
-              //       border: Border.all(
-              //         color: Colors.blue,
-              //         width: 1.5,
-              //       ), // <-- Border color here
-              //       borderRadius: BorderRadius.circular(8),
-              //     ),
-              //     child: DropdownMenu<int>(
-              //       width: 200,
-              //       initialSelection: 1,
-              //       onSelected: (int? value) {
-              //         if (value != null) {
-              //           dropdownValue = value;
-              //           setState(() {});
-              //         }
-              //       },
-              //       dropdownMenuEntries: [
-              //         DropdownMenuEntry(label: 'Showing Report by me', value: 0),
-              //         DropdownMenuEntry(label: 'Item 2', value: 1),
-              //         DropdownMenuEntry(label: 'Item 3', value: 2),
-              //       ],
-              //     ),
-              //   ),
-              // ),
               Container(
                 height: 38,
                 padding: const EdgeInsets.symmetric(horizontal: 10),

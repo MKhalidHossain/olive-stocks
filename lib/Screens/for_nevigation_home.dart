@@ -10,6 +10,7 @@ import 'package:rafimssarwa/Screens/side_menu_drawer/widgets/home.dart';
 import 'package:rafimssarwa/Screens/smart_devidends/smart_dividends.dart';
 import 'package:rafimssarwa/Screens/smart_investor/smart_investor.dart';
 
+import 'market_stocks_test_screen.dart';
 import 'olive_stocks_protfolio_new.dart';
 import 'protfolio_allocations.dart';
 import 'protfolio_health_index.dart';
@@ -469,6 +470,36 @@ class _ForNevigationHomeState extends State<ForNevigationHome> {
                   },
                   child: const Text(
                     'Olive Stocks Protfolio',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => MarketStocksTestScreen(),
+                      ),
+                    );
+                    // handle payment
+                  },
+                  child: const Text(
+                    'Market Stocks Test Screen',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
